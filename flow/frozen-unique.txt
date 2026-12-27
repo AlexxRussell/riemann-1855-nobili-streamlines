@@ -1,0 +1,3 @@
+∀ (a h c : ℝ) (u v u' v' : ℝ × ℝ → ℝ),
+  Nobili.StokesStream u v a h c → Nobili.StokesStream u' v' a h c →
+    ∀ r z : ℝ, 0 < r → v (r,z) = v' (r,z)

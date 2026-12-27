@@ -1,0 +1,738 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,left=27mm,right=27mm,top=27mm,bottom=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\definecolor{ink}{HTML}{174D62}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Riemann's current lines in the Nobili experiment},
+  pdfauthor={Alexander J. D. Russell}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Om}{\Omega}
+\newcommand{\lb}[1]{\textbf{#1.}\enspace}
+\newcommand{\sect}[1]{\section{#1}}
+\newcommand{\Hess}{D^2}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\title[Riemann's current lines in the Nobili experiment]{Riemann's current lines in the Nobili experiment}
+\author{Alexander J. D. Russell}
+\thanks{ORCID \href{https://orcid.org/0009-0005-1759-4460}{0009-0005-1759-4460}}
+\date{27 December 2026}
+\subjclass[2020]{35J05, 35B50, 31B05, 52A41}
+\keywords{Nobili rings, stream function, harmonic functions, power convexity}
+\begin{document}
+\begin{abstract}
+In 1855 Riemann proposed a bound of one inflection in discussing
+current lines in his model of Nobili's coloured rings. We prove that
+every interior off-axis current line is strictly concave down, with nonzero
+curvature all the way from a point electrode to the conducting plate
+apart from the endpoints. The result covers every source height,
+including the free surface, and any radius of an insulating cylindrical
+wall, including the absence of a wall. Reflection in the plate turns
+the complement of the stream function, divided by the squared radius,
+into a five-dimensional harmonic function with a segment of singularities.
+We prove that its reciprocal square root has positive definite Hessian
+by a two-point maximum principle and a local argument using dilations.
+\end{abstract}
+\maketitle
+
+\sect{The question}
+In his paper on Nobili's rings, Riemann \cite[p.~131]{Riemann} explained
+why straight current lines give an incorrect law of deposition. In a
+discussion of distant exits he remarked, in parentheses, that current
+lines have at most one inflection. He treated sources in the liquid
+and at its surface and considered a finite insulating wall
+\cite[pp.~132--134]{Riemann}. Question~8(1) of
+\cite[pp.~17--18]{Forgotten} asks about \emph{every} interior line.
+Parts (2) and (3) of that modern question propose the strict inequality
+below and single out the surface source in the open slab.
+
+Let $\beta>0$, $0<\alpha\le\beta$ and $0<c\le\infty$.
+In cylindrical coordinates let $u(r,z)$ be the regular axisymmetric
+Green potential on $0<r<c$, $0<z<\beta$, with
+\begin{equation}\label{eq:bvp}
+ u_{rr}+\frac{u_r}{r}+u_{zz}=0,\qquad
+ u(r,0)=0,\qquad u_z(r,\beta)=0.
+\end{equation}
+At a finite wall $u_r(c,z)=0$. In the infinite slab $u$ is bounded
+at infinity. The axis is regular except for the source at $(0,\alpha)$.
+In units fixing the current, the singular part there is
+\[
+ \frac{m}{\sqrt{r^2+(z-\alpha)^2}},\qquad
+ m=\begin{cases}1&\alpha<\beta,\\2&\alpha=\beta.\end{cases}
+\]
+The top condition holds away from the pole. By regular we mean the
+usual Green solution with bounded remainder at the pole and no other
+singularities. Off the pole, including when it lies on the surface,
+the solution is locally $H^1$ up to faces and rims in three dimensions
+(measure $r\dd r\dd z$ after angular integration). The mixed conditions
+hold there in the weak formulation.
+
+Choose the stream function by
+\begin{equation}\label{eq:stream}
+ v_r=r u_z,\qquad v_z=-r u_r,\qquad v(0,z)=0\quad(0\le z<\alpha).
+\end{equation}
+The differential is closed by \eqref{eq:bvp}. This is the sign convention
+of \cite{Forgotten}. The first printing \cite[p.~138]{Riemann} uses
+the opposite differential, which gives the same level curves.
+
+\begin{theorem}\label{thm:main}
+Throughout the open meridian $0<r<c$, $0<z<\beta$ one has
+\[
+   v_z>0,\qquad K:=v_{rr}v_z^2-2v_{rz}v_rv_z+v_{zz}v_r^2>0 .
+\]
+For each $0<s<2$, the level $v=s$ in this meridian is a single
+graph $z=Z(r)$ running from the source to its unique exit on the
+plate. These are all the interior current lines. In the direction of
+increasing $r$ they satisfy $Z''<0$, so none has an inflection.
+\end{theorem}
+
+The positive downward curvature is $K/(v_r^2+v_z^2)^{3/2}$. The argument
+will first give convexity of a transformed potential. A separate step
+is needed to exclude zero curvature at individual points.
+
+\sect{Reflection and the change of dimension}
+Scale all lengths by $\beta$, multiply the potential by $\beta$ and
+write $a=\alpha/\beta$. This leaves $v$ unchanged at corresponding
+points. We use $c$ for the scaled radius. From now on the height is one.
+
+\lb{Existence}
+Double the layer across the top, grounding both flat ends at heights
+zero and two. Put a unit pole at each of $(0,a)$ and $(0,2-a)$,
+counting twice if they coincide. Cut off the two reciprocal distances
+by smooth radial cutoffs compactly supported about their poles in the
+doubled cylinder, equal to one near the poles and related by reflection. Their sum has Laplacian equal
+to the desired point masses with coefficient $-4\pi$, plus a smooth
+compactly supported error $f$. Add the weak solution of $-\Delta w=f$
+with zero end traces and natural Neumann data on any side. On the
+$H^1$ space with these traces, the vertical Poincar\'e inequality
+makes the Dirichlet form coercive even in the slab, so Lax--Milgram
+applies. Its uniqueness gives axial and reflection symmetry. In the slab
+$w$ tends uniformly to zero at infinity by the local mean value bound
+and $w\in L^2$, reflecting oddly across the ends. Restriction to the
+lower half gives the stated solution.
+
+\medskip
+\lb{Regularity at the faces and rims}
+Here and below the argument works for any solution of the specified
+class. Reflection is even in the upper face and odd in the plate.
+To test the weak equation after reflection, use the sum of the two
+reflected tests at the upper face and their difference at the plate.
+The difference has zero trace on the plate. Both tests are allowed
+up to a finite side since there is no side flux. After even reflection
+the bounded remainder at a surface pole has a removable isolated
+singularity, just as at an interior pole. Hence it is harmonic on a
+full neighbourhood of the pole.
+
+Reflection leaves only a smooth side near a former rim. In a small
+rectangle in the $(r,z)$ plane touching this side the weak equation is
+\[
+     \int r\,\nabla u\cdot\nabla\varphi\,\dd r\,\dd z=0
+\]
+for tests supported away from the other three edges. Here $r$ is
+bounded above and away from zero. Each sufficiently short difference
+quotient $w$ in $z$ satisfies the same equation in a slightly smaller
+rectangle. Testing with $\eta^2 w$ for a cutoff $\eta$ gives
+\[
+   \int r\,\eta^2 |\nabla w|^2 \le 4\int r\,w^2 |\nabla\eta|^2 .
+\]
+We may take $\eta=1$ up to the wall on a smaller rectangle. The right
+side is bounded uniformly in the step by a constant times the squared
+local $L^2$ norm of $u_z$. Weak compactness gives $u_z\in H^1$ there
+and passage to the limit gives the same weak equation for $u_z$.
+Iteration gives all vertical derivatives in $H^1$ locally up to the
+side. Now $u_{rr}=-u_r/r-u_{zz}$ and successive differentiation
+recover all higher radial derivatives in $L^2$. Sobolev embedding
+gives smoothness up to the wall, including at the former rims. The weak
+side condition is therefore the ordinary one. When derivatives at
+the side are written as ambient derivatives, one may extend smoothly
+past the side by the half-space extension theorem \cite{Seeley},
+localized after reflection.
+
+\medskip
+\lb{Uniqueness and positivity}
+For two solutions the poles cancel. In a finite cylinder the difference
+belongs to $H^1$ after removal of the singularities. Testing its equation
+with itself gives zero Dirichlet energy, and its grounded trace fixes
+the constant at zero. In the slab apply the following comparison to both
+signs of the bounded difference.
+
+\begin{lemma}\label{lem:sign}
+On the open meridian $0<v<2$ and $v_z>0$. On the upper face and on
+the finite wall $v=2$. On the plate $v_r(r,0)>0$ for $0<r<c$.
+\end{lemma}
+\begin{proof}
+Reflect $u$ evenly through the top. This gives zero data at heights
+zero and two and positive poles, which coalesce for $a=1$.
+Positivity follows by the maximum principle. At a finite side
+a negative minimum would contradict the Hopf lemma. For $c=\infty$
+first add $\delta(r^2+5-2(z-1)^2)$, harmonic in three dimensions
+and positive on the reflected slab. It dominates the bounded potential
+on sufficiently large cylinders. Then let $\delta\downarrow0$. The
+strong maximum principle and the boundary point lemma give $u_z>0$
+on the open plate. This proves positivity and the comparison used in uniqueness.
+
+Set $A=-u_r/r$. Differentiation gives
+\[
+ A_{rr}+\frac3r A_r+A_{zz}=0 .
+\]
+Thus $A$ is harmonic in \emph{four} horizontal coordinates and one
+vertical coordinate. Off the poles a radial harmonic function $u$ has
+a convergent local expansion in $r^2$ and $z-z_0$ near any axis point.
+This follows from real analyticity and evenness on a horizontal
+diameter. Consequently $A$ extends smoothly across the regular axis.
+Near a pole subtract the fundamental singularity first. The bounded
+harmonic remainder extends through the pole by removability. At a
+surface pole, both the singularity and the remainder reflect evenly,
+giving the same argument on a punctured ball. Thus the singular part of $A$ is
+$m(r^2+(z-a)^2)^{-3/2}$ near the original pole.
+
+On the reflected cylinder $A$ vanishes at both flat ends and at the
+finite side. Continuity there follows from the preceding regularity
+argument. At the centres of the ends, the regular axis expansion and
+odd reflection also give $A=0$. If $c=\infty$, local gradient estimates give bounded
+$u_r$ uniformly for large $r$, using odd reflection through the plate
+and even reflection through the top. Hence $A\to0$ there. Applying
+the minimum principle off small balls about the poles gives $A>0$,
+so $v_z=r^2A>0$.
+
+With $R^2=r^2+(z-a)^2$, integrating the singular part in
+\eqref{eq:stream} gives
+\begin{equation}\label{eq:pole}
+ v=m+m(z-a)/R+O(r^2).
+\end{equation}
+Indeed the regular part of the stream differential extends through
+the source. Its primitive is constant on the axis and its radial
+derivative is $O(r)$ uniformly there. The lower axis fixes this constant
+as $m$. For $a<1$ the upper axis value is thus $2$. For $a=1$ the
+limit along the top is also $2$. Since $v_r=0$ on the top and $v_z=0$
+on the finite wall, both have value $2$. The asserted bounds now follow
+from $v_r(r,0)=r u_z(r,0)>0$ and vertical increase.
+\end{proof}
+
+Extend $v$ evenly across the plate. It is smooth there for $r>0$,
+as one sees by reflecting $u$ oddly. In five-dimensional coordinates
+$X=(x,z)$, $x\in\R^4$, $r=|x|$, set
+\[
+ \Om=B_c^4\times(-1,1),\qquad
+ S=\{0\}\times[-a,a],\qquad
+ H(X)=\frac{2-v(r,z)}{2r^2},\qquad F(X)=H(X)^{-1/2}.
+\]
+Take $B_\infty^4=\R^4$. The segment $S$ includes its endpoints even
+when they belong to $\partial\Om$. Our objective is to prove $\Hess F>0$
+on $\Om\setminus S$.
+
+\begin{lemma}\label{lem:bounds}
+The function $H$ extends positively and harmonically to $\Om\setminus S$.
+It vanishes continuously at finite boundary points off $S$. Moreover
+$F\ge r$ and, for $c=\infty$, $H=O(r^{-3})$ uniformly as $r\to\infty$.
+Near $S$ one has $F\ge b\,\dist(X,S)$ for some $b>0$.
+\end{lemma}
+\begin{proof}
+Equation \eqref{eq:stream} gives $v_{rr}-v_r/r+v_{zz}=0$.
+This holds across the plate because odd reflection of $u$ makes
+$v_r$ even and $v_z$ odd, both smooth there. Hence
+$H_{rr}+3H_r/r+H_{zz}=0$. For $r>0$,
+\[
+       H(X)=\frac12\int_{|z|}^{1} A(r,w)\,\dd w .
+\]
+The integral is positive even at $z=0$. For $|z|>a$ it extends
+smoothly through $r=0$ by the expansion for $A$. There it is positive
+for $|z|<1$ by positivity of $A$ on the regular axis above $a$, and
+zero for $|z|=1$. The harmonic equation persists by continuity.
+All other boundary values and $H\le r^{-2}$ follow from
+Lemma~\ref{lem:sign}. In the infinite slab, compare $H$ on $r\ge1$
+with $3|X|^{-3}$, harmonic in five dimensions. The comparison holds at
+$r=1$, on the flat faces and in the limit at infinity, giving the decay.
+
+For $|z|\le a$ the distance to $S$ is $r$. On closed subintervals of
+$(-a,a)$ we have $H=r^{-2}+O(1)$ as $r\to0$ by axis regularity.
+Near either endpoint put $d=|z|-a$ and $R=(r^2+d^2)^{1/2}$.
+Rationalizing \eqref{eq:pole} gives
+\begin{equation}\label{eq:twoends}
+\begin{aligned}
+ r^{-2}-H&=\frac{m}{2R(R-d)}+O(1) &&(d\le0,\ r>0),\\
+ H&=\frac{1}{2R(R+d)}+O(1) &&(d>0).
+\end{aligned}
+\end{equation}
+The errors are uniform by the smooth remainder in \eqref{eq:pole}.
+The second case occurs only for $a<1$. There $H=O(R^{-2})$ and
+$\dist(X,S)=R$. Together with $|z|\le a$ these endpoint regions
+cover a neighbourhood of $S$, proving the last assertion.
+\end{proof}
+
+\sect{A two-point comparison}
+We give $F$ the value zero on $S$ and $+\infty$ on the rest of
+the finite boundary of $\Om$. This extension to $\overline\Om$ is
+lower semicontinuous. Continuity at an endpoint of $S$ on the top
+or bottom face is unnecessary.
+
+\begin{proposition}\label{prop:convex}
+The extended function $F$ is convex.
+\end{proposition}
+\begin{proof}
+Write $P_\pm=(0,\pm a)$, fix $\varepsilon>0$, and set
+\[
+ B=2-z^2+|X-P_+|^{-3}+|X-P_-|^{-3},
+ \qquad G=(H+\varepsilon B)^{-1/2}.
+\]
+On $\Om\setminus S$ one has $B\ge1$ and $\Delta B=-2$.
+Differentiating the inverse squares gives
+\begin{equation}\label{eq:differential}
+ \Delta F=3\frac{|\nabla F|^2}{F},\qquad
+ \Delta G=3\frac{|\nabla G|^2}{G}+\varepsilon G^3 .
+\end{equation}
+
+For two points $X_1,X_2$ of finite $F$, let
+\[
+ M=(X_1+X_2)/2,\qquad D=(F(X_1)+F(X_2))/2.
+\]
+Consider only $M\in\Om\setminus S$, so $D>0$. We claim that
+$G(M)/D\le1$. Suppose some pair gives a ratio greater than one.
+
+\medskip
+\lb{Attainment}
+For ratios greater than one the endpoints stay bounded, since
+$F(X_i)\ge |x_i|$ and $G\le \varepsilon^{-1/2}$. Pass to convergent
+subsequences of a maximizing sequence, allowing provisionally an
+infinite supremum. A limiting endpoint on the outer boundary must
+belong to $S$ by lower semicontinuity. If the limiting midpoint is on
+the outer boundary, both endpoints are on it since $\Om$ is convex,
+so that midpoint belongs to $S$.
+
+We exclude any limiting midpoint on $S$. Write $r_M$ for its horizontal
+radius along the sequence. Always $D\ge r_M$. Near the relative interior
+of $S$, $G\le F$ and $H(M)=r_M^{-2}+O(1)$ give a limiting upper bound
+of one for the ratio. Near an endpoint of $S$ with $|M_z|\le a$, the first bound of
+\eqref{eq:twoends} gives $r_M^{-2}-H(M)=O(R^{-2})$.
+For each fixed $\varepsilon$ the term $\varepsilon R^{-3}$ dominates
+this error for small enough $R$, giving $G(M)\le r_M$.
+In the last case $|M_z|>a$, we have $G(M)\le
+\varepsilon^{-1/2}\dist(M,S)^{3/2}$. For ratios greater than one
+this forces $D\to0$. By lower semicontinuity the limiting endpoints
+must have $F=0$, so lie on $S$. Both converge to the same extreme
+point of $S$ as their midpoint. We may therefore use the local
+bound in Lemma~\ref{lem:bounds}. Convexity of distance to $S$ gives
+\[
+ D\ge \tfrac b2\big(\dist(X_1,S)+\dist(X_2,S)\big)
+       \ge b\,\dist(M,S).
+\]
+The ratio tends to zero. These cases exhaust approaches to $S$.
+At the remaining limit $G$ is continuous and $D$ is positive and
+lower semicontinuous. Hence the maximum $\mu>1$ is attained.
+
+\medskip
+\lb{Variation}
+At the maximizing pair, $G(M)-\mu D=0$ and this difference cannot
+increase. At least one endpoint is off $S$ since $M\notin S$.
+Varying each such endpoint separately yields
+\[
+        \nabla F(X_i)=\nabla G(M)/\mu=:p\qquad (F(X_i)>0).
+\]
+Now translate $X_i$ by $(F(X_i)/D)w$ for small $w\in\R^5$, taking
+the coefficients at the maximizing pair. This fixes any endpoint
+on $S$ and moves $M$ by exactly $w$. The linear terms cancel since
+the two coefficients sum to two. Tracing the second derivative
+inequality in $w$ gives
+\[
+ \Delta G(M)
+ \le \frac{\mu}{2}\sum_{F(X_i)>0}
+       \left(\frac{F(X_i)}{D}\right)^2\Delta F(X_i)
+ =\frac{3\mu|p|^2}{D}.
+\]
+But $G(M)=\mu D$ and $\nabla G(M)=\mu p$, contradicting the strict term
+in \eqref{eq:differential}. This proves the claim.
+
+Letting $\varepsilon\downarrow0$ gives midpoint convexity. Midpoints
+in $S$ have value zero. At a boundary midpoint off $S$, both endpoints
+are on the boundary and at least one is off $S$, giving $D=+\infty$.
+Dyadic approximation and lower semicontinuity give convexity.
+\end{proof}
+
+\sect{Excluding flat directions}
+The next argument applies to any positive harmonic function, locally
+and in any dimension. It does not require a constant rank theorem.
+
+\begin{lemma}\label{lem:local}
+Let $H$ be positive and harmonic in an open ball and suppose
+$F=H^{-1/2}$ is convex there. If $\Hess F(X_0)[e,e]=0$ at an interior
+point for some $e\ne0$, then $F$ is affine on a line interval about
+$X_0$ in direction $e$.
+\end{lemma}
+\begin{proof}
+Put
+\[
+ \lambda=\frac{\nabla F(X_0)\cdot e}{F(X_0)},\qquad
+ E(X)=e+\lambda(X-X_0),\qquad
+ w=E\cdot\nabla F-\lambda F,\qquad q=\Hess F[E,E].
+\]
+Thus $w(X_0)=q(X_0)=0$, $q\ge0$ and $\nabla w=(\Hess F)E$.
+Since $\Hess F$ is positive semidefinite and locally bounded,
+\begin{equation}\label{eq:grad}
+                 |\nabla w|^2\le Cq
+\end{equation}
+near $X_0$. This follows by diagonalizing the Hessian and bounding
+each squared eigenvalue by $C$ times that eigenvalue.
+
+For small $s$ work on a smaller ball and write
+\[
+ F_s(X)=\frac{F(X+sE(X))}{1+\lambda s}.
+\]
+Its reciprocal square is harmonic in $X$ because the argument is a
+dilation and a translation. At $s=0$ the first two $s$-derivatives
+of $F_s$ are $w$ and $q-2\lambda w$. Differentiating $F_s^{-2}$ once
+shows that $F^{-3}w$ is harmonic. Differentiating twice and removing
+the multiple of $F^{-3}w$ shows that
+\begin{equation}\label{eq:aux}
+                      F^{-3}q-3F^{-4}w^2
+\end{equation}
+is harmonic as well.
+
+All functions here are real analytic. If $q$ does not vanish identically
+near $X_0$, let $Q$ be its first nonzero homogeneous Taylor term, of
+degree $l>0$. Then $Q\ge0$ and \eqref{eq:grad}, integrated along radii,
+gives $w^2=O(|X-X_0|^{l+2})$. The leading term in \eqref{eq:aux} is
+therefore $F(X_0)^{-3}Q$. Its spherical average is strictly positive,
+whereas \eqref{eq:aux} must average to its value zero on every sufficiently
+small sphere about $X_0$. This is impossible. Hence $q=0$ near $X_0$.
+On the line $X=X_0+te$ we have $E(X)=(1+\lambda t)e$, giving the
+claimed affinity.
+\end{proof}
+
+\begin{proposition}\label{prop:strict}
+The Hessian of $F$ is positive definite on $\Om\setminus S$.
+\end{proposition}
+\begin{proof}
+Otherwise Proposition~\ref{prop:convex} and Lemma~\ref{lem:local}
+give an affine interval. Along its line at least one ray from the
+point avoids the closed convex segment $S$. Real analyticity continues
+the affinity along this ray until it leaves $\Om$. At a finite boundary
+point off $S$ we have $H\to0$ and hence $F\to\infty$. An infinite
+ray is horizontal and $F$ grows at least as fast as a positive constant
+times $r^{3/2}$ by Lemma~\ref{lem:bounds}. Both conclusions contradict
+affinity.
+\end{proof}
+
+\sect{Proof of the streamline theorem}
+Fix a meridian through the axis. At an open point of its positive
+half write $Y=F/r$ and $e=(v_z,-v_r)$. By Lemma~\ref{lem:sign},
+$e\ne0$. Now $v=2-2Y^{-2}$, so $D_eY=0$. Differentiating with
+$e$ held fixed and using $F=rY$ gives
+\[
+ K=\Hess v[e,e]=\frac4{Y^3}\Hess Y[e,e]
+   =\frac4{rY^3}\Hess F[e,e]>0
+\]
+by Proposition~\ref{prop:strict}. The last Hessian is restricted to
+the meridian, on which $r$ is a linear coordinate locally.
+
+The plate value rises strictly from zero to two. In the infinite
+case the latter limit follows from $2-v=2r^2H=O(1/r)$.
+For $0<s<2$ let $r_e\in(0,c)$ be the unique radius with $v(r_e,0)=s$.
+At each $0<r<r_e$ the vertical increase to the top gives exactly one
+$z=Z(r)$ with $v(r,z)=s$, and there are no further interior points
+on this level. The graph is smooth, with tangent in the direction
+$(v_z,-v_r)=-r\nabla u$. Its radial component is positive everywhere
+on the graph. Thus the entire connected level is one current line.
+
+At $r_e$ the only possible limiting height is zero by vertical
+increase and continuity. There $v_z=0$ and $v_r>0$,
+so the tangent is vertical. As $r\downarrow0$ it must tend to the
+source, since every other axis limit has value zero or two.
+Equation~\eqref{eq:pole} gives the limiting vertical direction cosine
+of the secant from the source as $(s-m)/m$. This is also the limit
+for the unit tangent, since $-\nabla u=m(r,z-a)/R^3+O(1)$.
+Finally
+\[
+ Z'=-\frac{v_r}{v_z},\qquad
+ Z''=-\frac{v_{rr}v_z^2-2v_{rz}v_rv_z+v_{zz}v_r^2}{v_z^3}<0.
+\]
+This proves Theorem~\ref{thm:main}, including the open slab with a
+surface source. The axis lies outside the open meridian. The axial
+path below the source is straight and has no change of curvature sign.
+No curvature at the singular endpoint is asserted.
+\hfill$\square$
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{meridians.pdf}
+\caption{Numerical illustrations with equal horizontal and vertical
+scales and $\beta=1$. Left, $\alpha=1/2$ and $c=1.8$. Right,
+$\alpha=1$ and $c=\infty$. Both show the same ten values of $v$.
+The arrow follows $v=1.48$. That line starts upwards in the first
+panel and downwards in the second. Both bend down to the plate.}
+\label{fig:examples}
+\end{figure}
+
+\newpage
+\sect{The physical statement in Lean}
+The accompanying formalization starts with the normalized stream
+equations \eqref{eq:stream} in the meridian and the regularity and boundary
+data established in Section~2. The depth is arbitrary. The radius parameter
+zero denotes the infinite slab. The predicate \texttt{StokesStream} uses
+ordinary real functions of $(r,z)$, with $u$ reflected oddly and $v$ evenly
+through the plate. Extend $v$ continuously by its constant value two
+outside the reflected cylinder for $r>0$.
+
+Here are two details of the passage to these data. First, write
+$Q(t,z)=(2-v(\sqrt t,z))/(2t)$ for $t>0$. At $t=0$ and
+$\alpha<|z|<\beta$, the integral of $A$ from $|z|$ to the top, divided
+by two, is analytic in $t=r^2$ and in $z$ locally, by the regular axis
+expansion and reflection at the top. Choose open rectangles centred at
+$(0,z_0)$ crossing $t=0$. Overlapping rectangles intersect on both sides
+of this line, so the analytic continuations agree there by uniqueness.
+At $|z|=\beta$ off the pole they vanish. Set $Q$ identically zero
+for $|z|\ge\beta$ off the pole, which preserves continuity there.
+All unspecified values can be set to zero. No regularity is required
+on the source segment.
+
+Second, with $d=|z|-\alpha$, the estimate
+\[
+ \left|v(r,z)-m\left(1+\frac d{\sqrt{r^2+d^2}}\right)\right|
+       \le C r^2
+\]
+holds throughout the reflected open cylinder for $r>0$.
+Equation~\eqref{eq:pole} gives it near the poles, and the regular axis
+expansion gives it uniformly on the remaining compact axis portions.
+For radii bounded away from zero both terms on the left are bounded
+by Lemma~\ref{lem:sign} and the direction cosine bound.
+
+The theorem \texttt{riemann\_nobili} concludes that $v_z$, $K$ and the
+downward curvature are positive. It constructs the lift on
+$\R^4\times\R$ and transports both derivatives back by restricting to a
+linear meridian. The theorem \texttt{no\_inflections} gives $Z''<0$ on
+any twice differentiable local graph of a level. The classical Green
+regularity argument and the global description of the trajectories
+are proved here on paper.
+
+The formal argument takes a slightly different route to strictness.
+It derives the sign bounds by comparing $H$ and $r^{-2}-H$ with
+a small multiple of
+$1+5\beta^2+r^2-5z^2+r^{-2}$, whose Laplacian is $-2$.
+For a dilation field $E(X)=X+(0,d_0)$ with fixed $d_0\in\R$,
+put $A_1=D_EH+2H$, $A_2=D_EA_1+3A_1$. Both are harmonic.
+Positive semidefiniteness of $\Hess F$ implies
+$3A_1^2-2HA_2\ge0$.
+For large $L$ locally, $W=LA_1^2-A_2$ is nonnegative and
+$\Delta W\le C W$ by Cauchy--Schwarz for the Hessian.
+The strong minimum principle then propagates any common zero of
+$A_1,A_2$, in place of the Taylor expansion in Section~4.
+
+\newpage
+\sect{Relation to convexity results for Green functions}
+The power in Proposition~\ref{prop:convex} has a natural interpretation.
+In five dimensions the free point kernel is proportional to $|X|^{-3}$.
+A uniform segment of poles has singularity $r^{-2}$ at an interior point
+of the segment. Indeed near the segment, for $r>0$,
+\[
+ \frac12\int_{-a}^{a}\!\big(r^2+(z-t)^2\big)^{-3/2}\,\dd t
+   =\frac{1}{2r^2}
+       \left(\frac{a-z}{\sqrt{r^2+(a-z)^2}}+
+             \frac{a+z}{\sqrt{r^2+(a+z)^2}}\right).
+\]
+For an interior source the difference between this expression and
+$H$ is bounded near the whole segment by \eqref{eq:pole} and axis
+regularity. For a surface source the endpoint also meets a Dirichlet
+face, which explains the doubled coefficient in \eqref{eq:twoends}.
+
+For the Dirichlet Green kernel in dimension five, the inverse
+cube root is jointly convex in the pole and the observation point
+\cite[pp.~462--463]{Borell}.
+See also \cite[Theorem 1.2]{LW}. For a segment integral, the
+corresponding exponent $-1/2$ agrees with the one-dimensional
+marginal rule of Brascamp and Lieb \cite{BL}. The proof above deals
+directly with the singular boundary data.
+
+The variation in Proposition~\ref{prop:convex} has a precedent in
+Kennington's two-point test \cite{Kennington}. Here we maximize a
+quotient and perturb only the numerator. This lets us move the points
+in a cylinder punctured by a segment and keep a singular endpoint
+fixed. Once convexity holds, the equation for $F$ is closely related
+to the constant rank theorem of Korevaar and Lewis \cite{KL} and to
+subsequent work of Bian and Guan \cite{BG}. Indeed
+$\nabla F(X)\cdot(X-Z)\ge F(X)>0$ for $Z\in S$ by convexity, and the
+reciprocal of $3|p|^2/F$ is affine in $F$ at fixed $p\ne0$.
+Lemma~\ref{lem:local} proves the affine-interval conclusion directly.
+
+\appendix
+\section{An explicit potential for every choice of parameters}\label{sec:explicit}
+
+We give a second construction of the data in Section~6. It also gives
+an error bound for the wall correction. There is no appeal here to
+regularity theory at an edge. We use the method of images and separation
+of variables in the same problem as \cite{Riemann}. No originality is
+claimed for either method.
+
+Return to the unscaled depth $h=\beta$, source height $a=\alpha$ and
+radius $c$. Thus $h>0$, $0<a\le h$ and $0<c\le\infty$.
+We construct a potential satisfying \eqref{eq:bvp}, the side or infinity
+condition and the specified pole. It extends analytically across all
+faces and rims away from the pole. Near the axis in the physical half
+the remainder after subtracting the pole is analytic in $(r^2,z)$.
+
+\medskip
+\lb{The open slab}
+Put $L_r(t)=(r^2+t^2)^{-1/2}$ and, for $r>0$, set
+\begin{equation}\label{eq:images}
+ U(r,z)=\sum_{n\in\mathbb Z}(-1)^n
+   \big\{L_r(z-2nh-a)-L_r(z-2nh+a)\big\}.
+\end{equation}
+The pairing in braces is part of the formula. On each compact set
+away from the image poles, the tail terms are $O((1+|n|)^{-2})$
+by integration of $L_r'$ between the two arguments. This estimate
+also holds on a sufficiently small complex neighbourhood in $(r^2,z)$,
+using the square root positive on the positive real axis.
+Thus the sum is analytic there. Every term is harmonic in the two
+horizontal coordinates and $z$ away from its poles, so the sum is
+harmonic there as well.
+
+Reindexing shows $U(r,-z)=-U(r,z)$ and $U(r,z+2h)=-U(r,z)$.
+Hence $U$ vanishes on the plate and is even across the top.
+In $0\le z\le h$ the only pole is at $(0,a)$. It has coefficient
+one unless $a=h$, when the positive images from $n=0$ and $n=1$
+coincide and the coefficient is two. Subtracting these contributions
+leaves an analytic function of $(r^2,z)$ on a neighbourhood of every
+compact axis tube $0\le r\le\delta$, $0\le z\le h$ in that half.
+
+For fixed real $z$, the intervals of integration used to form the
+differences in \eqref{eq:images} have disjoint interiors since $a\le h$.
+Summing absolute values thus costs at most the total variation on
+$\R$ of $L_r$, or of $\partial_r L_r$ for the differentiated sum.
+Both are even and monotone on $[0,\infty)$, giving
+\[
+                |U|\le 2/r,\qquad |U_r|\le 2/r^2 .
+\]
+This proves all the claims for the open slab.
+
+\medskip
+\lb{The data on a finite wall}
+Suppose $c<\infty$ and set $g(z)=-U_r(c,z)$. For
+$|\operatorname{Im}z|\le c/2$ we have the explicit bound
+\[
+      |g(z)|\le M:=\frac{4\pi}{\sqrt3\,c^2}.
+\]
+Indeed for $t,y\in\R$, $|y|\le c/2$, the absolute value of the
+$t$-derivative of $-c(c^2+(t+iy)^2)^{-3/2}$ is at most
+\[
+    \frac{3c\sqrt{t^2+c^2/4}}{(t^2+3c^2/4)^{5/2}}
+       \le\frac{3c}{(t^2+3c^2/4)^2}.
+\]
+Integrating over the real line gives $M$ by the same disjointness.
+The series defines a holomorphic function on $|\operatorname{Im}z|<c$.
+
+By oddness and the sign change under translation by $2h$, the
+$4h$-periodic Fourier series has just the modes
+\[
+  g(z)=\sum_{j=0}^\infty b_j\sin(\lambda_j z),\qquad
+  \lambda_j=\frac{(2j+1)\pi}{2h},\qquad
+  b_j=\frac1{2h}\int_{-2h}^{2h}g(t)\sin(\lambda_j t)\,\dd t.
+\]
+Shifting the two complex exponential integrals by $\pm ic/2$ with
+the decaying sign gives $|b_j|\le 2M e^{-\lambda_j c/2}$. The vertical
+sides cancel by periodicity. Absolute convergence and uniqueness of
+Fourier coefficients justify the displayed equality everywhere on $\R$.
+
+\medskip
+\lb{Cancelling the normal derivative}
+Define for $\lambda>0$
+\[
+ A_\lambda(r)=\frac1{2\pi}\int_{-\pi}^{\pi}
+            e^{\lambda r\cos t}\,\dd t
+     =\sum_{m=0}^\infty\frac{(\lambda^2 r^2/4)^m}{(m!)^2}.
+\]
+The power series follows by integrating the exponential series.
+The circular average of $e^{\lambda x\cdot\omega}$ over unit vectors
+$\omega$ in the horizontal plane equals $A_\lambda(|x|)$.
+Its horizontal Laplacian multiplies it by $\lambda^2$.
+For $\lambda\ge\lambda_0$,
+\[
+ A_\lambda'(c)\ge d\,\lambda e^{7\lambda c/8},\qquad
+ d=\frac{7\arccos(7/8)}{8\pi}(1-e^{-7\lambda_0 c/4})>0 .
+\]
+To see this, pair opposite vectors in the differentiated integral.
+The paired integrand on the half-circle $\cos t\ge0$ is
+$\lambda\cos t\,(e^{\lambda c\cos t}-e^{-\lambda c\cos t})$.
+Retain only the arc $\cos t\ge7/8$.
+
+Now put
+\begin{equation}\label{eq:wallcorr}
+ u(r,z)=U(r,z)+
+ \sum_{j=0}^\infty b_j
+     \frac{A_{\lambda_j}(r)}{A_{\lambda_j}'(c)}\sin(\lambda_j z).
+\end{equation}
+Write $s=r^2$. For complex $s$ the power series bounds the radial
+factor in the numerator by $e^{\lambda_j\sqrt{|s|}}$. Thus the
+correction is normally convergent in
+$\sqrt{|s|}<9c/8$, $|\operatorname{Im}z|<c/8$,
+since each summand is bounded there by
+$2M e^{-\lambda_j c/8}/(d\lambda_j)$.
+All derivatives can consequently be taken term by term.
+Each correction mode is harmonic, odd through the plate and even
+through the top. At the wall its radial derivative contributes exactly
+$b_j\sin(\lambda_j z)$. The prescribed flux therefore vanishes,
+including at the rims. The pole and the analytic remainder condition
+are unchanged. On $0\le r\le c$, $z\in\R$, the absolute tail of the
+correction starting at index $N\ge0$ is bounded by
+\[
+ \frac{2M e^{-3\lambda_N c/8}}
+      {d\,\lambda_N(1-e^{-3\pi c/(8h)})}.
+\]
+This follows by summing the preceding estimates on the real domain.
+
+In both cases the radial derivative is uniformly bounded away from
+the axis, by compactness in the finite vessel and by the variation
+bound in the slab. The analytic functions may be assigned arbitrary
+values outside their required neighbourhoods to obtain total real
+functions as in Section~6. This constructs the inputs for every allowed
+geometry. The uniqueness argument in Section~2 identifies the result
+with the regular Green potential.
+
+\section*{Acknowledgements and Use of Automated Tools}
+The author takes full responsibility for the mathematical content.
+Automated tools, including language models, were used to assist with
+literature searches, proof development, drafting and formalization.
+The unmodified Lean~4.33.1 kernel checked the two curvature results in
+Section~6 from the stated stream data.
+
+\begin{thebibliography}{9}
+\bibitem{Forgotten}
+F.~Alderliefste (coord.),
+\href{https://github.com/KokunoYumeto/forgotten-open-questions/blob/567cdc41d105e38dda0eb9f6fa9c0b3f4c2dedcf/volume2/forgotten_open_questions_II.pdf}{\emph{Forgotten open questions II}},
+2026, pp.~17--18, Question~8.
+\bibitem{BG}
+B.~Bian and P.~Guan, \href{https://doi.org/10.1007/s00222-009-0179-5}{A microscopic convexity principle for nonlinear partial differential equations},
+\emph{Invent. Math.} \textbf{177} (2009), 307--335.
+\bibitem{Borell}
+C.~Borell, \href{https://www.numdam.org/article/ASENS_1984_4_17_3_451_0.pdf}{Hitting probabilities of killed Brownian motion, a study on geometric regularity},
+\emph{Ann. Sci. \'Ecole Norm. Sup.} (4) \textbf{17} (1984), 451--467.
+\bibitem{BL}
+H.~J. Brascamp and E.~H. Lieb, On extensions of the Brunn--Minkowski
+and Pr\'ekopa--Leindler theorems, including inequalities for log concave
+functions, and with an application to the diffusion equation,
+\emph{J. Funct. Anal.} \textbf{22} (1976), 366--389.
+\bibitem{Kennington}
+A.~U. Kennington, \href{https://iumj.org/article/3195/}{Power concavity and boundary value problems},
+\emph{Indiana Univ. Math. J.} \textbf{34} (1985), 687--704.
+\bibitem{KL}
+N.~J. Korevaar and J.~L. Lewis,
+\href{https://doi.org/10.1007/BF00279844}{Convex solutions of certain elliptic equations have constant rank Hessians},
+\emph{Arch. Rational Mech. Anal.} \textbf{97} (1987), 19--32.
+\bibitem{LW}
+X.~Liang and W.~Wang, Convexity of inverse spectral Green kernels and
+nondegeneracy of Robin centers in convex domains,
+\href{https://arxiv.org/abs/2609.29288}{arXiv:2609.29288} (2026).
+\bibitem{Riemann}
+B.~Riemann,
+\href{https://doi.org/10.1002/andp.18551710506}{Zur Theorie der Nobili'schen Farbenringe},
+\emph{Annalen der Physik und Chemie} \textbf{95} (1855), 130--139.
+Reprinted in the \href{https://archive.org/details/gesammeltemathem00riemuoft/page/56/mode/1up}{\emph{Gesammelte mathematische Werke}},
+2nd ed., Leipzig, 1892, pp.~55--62.
+\bibitem{Seeley}
+R.~T. Seeley, \href{https://doi.org/10.1090/S0002-9939-1964-0165392-8}{Extension of $C^\infty$ functions defined in a half space},
+\emph{Proc. Amer. Math. Soc.} \textbf{15} (1964), 625--626.
+\href{https://doi.org/10.1090/S0002-9939-1973-0310618-6}{Addendum},
+\textbf{37} (1973), 622.
+\end{thebibliography}
+\end{document}

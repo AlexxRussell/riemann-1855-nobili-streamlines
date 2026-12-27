@@ -1,0 +1,37 @@
+{
+  "metadata": {
+    "title": "Riemann's current lines in the Nobili experiment",
+    "upload_type": "publication",
+    "publication_type": "preprint",
+    "publication_date": "2026-12-27",
+    "creators": [
+      {
+        "name": "Russell, Alexander J. D.",
+        "orcid": "0009-0005-1759-4460"
+      }
+    ],
+    "description": "In 1855 Bernhard Riemann suggested that current lines in his electrostatic model of Nobili's coloured rings have at most one inflection point. We prove the stronger result that every interior off-axis current line is strictly concave down with strictly nonzero curvature and zero inflection points from the point electrode to the grounded plate, covering every electrode height (including the free surface) and any insulating cylindrical wall radius (including the unbounded open slab). The curvature, uniqueness, and level-graph theorems are formally verified in unmodified stock Lean 4.33.1.",
+    "access_right": "open",
+    "license": "cc-by-4.0",
+    "keywords": [
+      "Bernhard Riemann",
+      "Nobili rings",
+      "harmonic functions",
+      "streamlines",
+      "concavity",
+      "elliptic PDE",
+      "Lean 4",
+      "formal verification"
+    ],
+    "language": "eng",
+    "version": "1.0.0",
+    "related_identifiers": [
+      {
+        "identifier": "https://github.com/AlexxRussell/riemann-1855-nobili-streamlines/releases/tag/v1.0.0",
+        "relation": "isSupplementedBy",
+        "scheme": "url"
+      }
+    ],
+    "notes": "Archived snapshot of release v1.0.0 from https://github.com/AlexxRussell/riemann-1855-nobili-streamlines."
+  }
+}

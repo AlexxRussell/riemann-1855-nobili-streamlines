@@ -1,0 +1,6 @@
+∀ {a h c : ℝ} {u v : ℝ × ℝ → ℝ}, Nobili.StokesStream u v a h c →
+  ∀ {g d : ℝ → ℝ} {r b s : ℝ},
+    (0 < r ∧ |g r| < h ∧ (c = 0 ∨ r < c)) → 0 < g r →
+    (∀ᶠ t in 𝓝 r, v (t,g t) = s) →
+    (∀ᶠ t in 𝓝 r, HasDerivAt g (d t) t) →
+    HasDerivAt d b r → b < 0

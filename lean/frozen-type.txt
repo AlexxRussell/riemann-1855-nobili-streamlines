@@ -1,0 +1,9 @@
+∀ (a h c : ℝ) (u v : ℝ × ℝ → ℝ), Nobili.StokesStream u v a h c →
+  ∀ r z : ℝ, 0 < r → (c = 0 ∨ r < c) → 0 < z → z < h →
+    let vr := fderiv ℝ v (r,z) (1,0)
+    let vz := fderiv ℝ v (r,z) (0,1)
+    let vrr := fderiv ℝ (fun p => fderiv ℝ v p (1,0)) (r,z) (1,0)
+    let vrz := fderiv ℝ (fun p => fderiv ℝ v p (0,1)) (r,z) (1,0)
+    let vzz := fderiv ℝ (fun p => fderiv ℝ v p (0,1)) (r,z) (0,1)
+    let K := vrr * vz ^ 2 - 2 * vrz * vr * vz + vzz * vr ^ 2
+    0 < vz ∧ 0 < K ∧ 0 < K / (Real.sqrt (vr ^ 2 + vz ^ 2)) ^ 3
