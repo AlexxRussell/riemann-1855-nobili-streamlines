@@ -1,0 +1,157 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Riemann's current lines in the Nobili experiment"
+  description: >-
+    For every source height 0 < a ≤ h in a layer of depth h, with or without
+    a finite insulating cylindrical wall, there exist a regular axisymmetric
+    Green potential and a normalized Stokes stream. Both are unique at positive
+    radii on their respective physical domains. In the open meridian the
+    vertical stream derivative and the downward curvature are strictly positive.
+    Every interior level is a smooth graph with strictly negative second derivative
+    and extends continuously from the point source to a unique exit on the plate.
+    This includes a source on the free surface. In the open slab the potential
+    is also identified with an explicit alternating image series.
+  authors: ["Alexander J. D. Russell"]
+  responsible_maintainers: ["Alexander J. D. Russell"]
+  license: MIT
+
+classification:
+  arxiv: [math.AP, math.MP]
+  msc2020: [31B05, 31B20, 35J05, 35J25, 78A30]
+
+sources:
+  - title: "Riemann's current lines in the Nobili experiment"
+    authors: ["Alexander J. D. Russell"]
+    id: "https://doi.org/10.5281/zenodo.25677837"
+    location: "Version 1.0.0, Sections 1 to 6 and the appendix on explicit potentials"
+    type: paper
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The paper states the strict sign and graph theorem and supplies image and
+      wall constructions. This formalization proves the existence of the regular
+      data and both uniqueness statements as well as the streamline conclusions.
+  - title: "Zur Theorie der Nobili'schen Farbenringe"
+    authors: ["Bernhard Riemann"]
+    id: "https://doi.org/10.1002/andp.18551710506"
+    location: "1855, pages 131 to 134 and 138"
+    type: paper
+    relationship: background
+    note: "Historical physical model and the proposed bound of one inflection. The stream sign convention here agrees with the modern question."
+  - title: "Forgotten open questions II"
+    id: "https://github.com/KokunoYumeto/forgotten-open-questions/blob/567cdc41d105e38dda0eb9f6fa9c0b3f4c2dedcf/volume2/forgotten_open_questions_II.pdf"
+    contributors:
+      - name: "Floris Alderliefste"
+        role: "coordinator"
+    location: "Question 8, parts 1 to 3, pages 17 to 18"
+    type: other
+    relationship: background
+    note: "Modern question about all interior current lines, strict curvature and the surface source in the slab."
+
+related_formalizations:
+  - id: "https://github.com/AlexxRussell/riemann-1855-nobili-streamlines/tree/f419f3f0e82b77949bd8bebfaffc893bf2d41c87"
+    relationship: builds-on
+    note: >-
+      The earlier Lean 4.33.1 release contains the core curvature argument,
+      graph and stream uniqueness proofs, and the implication from the regular
+      Green data. This port also includes the subsequent slab and vessel
+      developments with the unconditional constructions and potential uniqueness.
+
+status:
+  scope: >-
+    The four theorems cover positive radii, every positive wall radius and the
+    unbounded case encoded by c = 0. The pole strength doubles at a = h. The
+    construction supplies smooth data with the specified pole and far-field
+    bounds. The level graphs have continuous endpoints, with the strict second
+    derivative conclusion on the open interval. Uniqueness is for the stated
+    regular classes, without prescribing arbitrary values on the axis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Nobili.all_cylinders
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: Nobili.open_slab
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: Nobili.potential_unique
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+    - declaration: Nobili.stream_unique
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT-6.3-Astra"]
+      tool_setup: "Proof search, alternative arguments and checks of mathematical assumptions in the original development."
+    - method: agent
+      models: ["Anthropic Fable"]
+      tool_setup: "Separate automated review of arguments in the original development."
+    - method: agent
+      models: ["OpenAI GPT-6"]
+      tool_setup: "Module migration, adaptation to Mathlib, statement alignment and build checks for the 4.37.1 port."
+  notes: >-
+    Alexander J. D. Russell directed the project and takes responsibility for
+    the statements and proofs. Language models assisted with proof search,
+    drafting, review and Lean formalization. The 4.37.1 build checks the
+    solution independently of the placeholders in the Challenge.
+
+fidelity:
+  divergences: >-
+    The statement uses the regular reflected Green problem over total real
+    functions. Existence is proved from the geometry by images and a smooth
+    Fourier correction. The paper also discusses weak solutions and analytic
+    continuation across boundaries. No equivalence with every weak formulation,
+    full analyticity assertion or numerical truncation bound is selected.
+    The proof of strictness uses dilation derivatives and a strong minimum
+    principle. The stream normalization is fixed, including its exterior
+    extension. No curvature assertion is made at an endpoint or on the axis.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Automated reviews of the original mathematical arguments and a separate
+    comparison of the port with the earlier Lean sources. Kernel checking
+    concerns the formal declarations. No independent human peer review of
+    this port or priority determination is claimed.
+
+alignment:
+  namespace: Nobili
+  statements:
+    - source: "Section 1, streamline theorem, and appendix, finite wall and slab"
+      lean: Nobili.all_cylinders
+      module: Solution
+      status: proved
+      note: "Unconditional existence, normalized integral stream, strict sign inequalities, and the graph theorem for every interior level and every c ≥ 0."
+    - source: "Appendix, open slab, and Section 1"
+      lean: Nobili.open_slab
+      module: Solution
+      status: proved
+      note: "At c = 0 the explicit image series gives the potential at all positive radii. The conclusions include surface sources."
+    - source: "Green problem and uniqueness, Sections 1 and 2"
+      lean: Nobili.potential_unique
+      module: Solution
+      status: proved
+      note: "Potentials satisfying GreenPotential agree at positive radii in the closed reflected layer, including the wall if present."
+    - source: "Normalized stream, Sections 2 and 6"
+      lean: Nobili.stream_unique
+      module: Solution
+      status: proved
+      note: "Streams satisfying StokesStream with identical source and geometry agree at all positive radii, including the prescribed exterior extension."
